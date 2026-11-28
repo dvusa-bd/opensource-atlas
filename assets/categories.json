@@ -1,0 +1,22 @@
+[
+  {"name":"AI & Machine Learning","topic":"machine-learning"},
+  {"name":"LLM & AI Agents","topic":"llm"},
+  {"name":"JavaScript & Frontend","topic":"javascript"},
+  {"name":"React Ecosystem","topic":"react"},
+  {"name":"Python Ecosystem","topic":"python"},
+  {"name":"Backend & APIs","topic":"backend"},
+  {"name":"Databases & Search","topic":"database"},
+  {"name":"DevOps & Containers","topic":"devops"},
+  {"name":"Automation & Workflows","topic":"automation"},
+  {"name":"Cybersecurity","topic":"cybersecurity"},
+  {"name":"Android & Mobile","topic":"android"},
+  {"name":"Rust & Systems","topic":"rust"},
+  {"name":"Go Development","topic":"golang"},
+  {"name":"Design & Creative","topic":"design-tools"},
+  {"name":"Data Science & Analytics","topic":"data-science"},
+  {"name":"Education & Learning","topic":"education"},
+  {"name":"PHP & Web Platforms","topic":"php"},
+  {"name":"Java & JVM","topic":"java"},
+  {"name":"Game Development","topic":"game-development"},
+  {"name":"Self-hosted & Infrastructure","topic":"self-hosted"}
+]
