@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080d19">
+<meta name="description" content="Explore open-source GitHub repositories across 20 technology categories.">
+<title>OpenSource Atlas — Repository Discovery</title>
+<style>
+:root{color-scheme:dark;--bg:#080d19;--panel:#101a2b;--line:#263650;--muted:#9aabc3;--text:#edf4ff;--accent:#75e0c1}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% -10%,#17314c 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.55 Inter,system-ui,sans-serif}a{color:inherit;text-decoration:none}button,input,select{font:inherit}.shell{max-width:1320px;margin:auto;padding:24px}
+header{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:10px 0 26px}.brand{display:flex;gap:12px;align-items:center;font-weight:850;font-size:18px}.mark{width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,#75e0c1,#76a9ff);display:grid;place-items:center;color:#07111c;font-size:21px;font-weight:900}.nav{display:flex;gap:10px}.nav a{border:1px solid var(--line);border-radius:10px;padding:9px 13px;color:#c8d6e9;background:#0c1524}
+.hero{padding:38px 0 22px;display:grid;grid-template-columns:1.35fr .65fr;gap:28px;align-items:center}.eyebrow{color:var(--accent);font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.hero h1{font-size:clamp(38px,6vw,68px);line-height:1.02;letter-spacing:-2.8px;margin:12px 0 18px}.hero p{color:var(--muted);max-width:690px;font-size:17px}.hero-card{border:1px solid var(--line);background:linear-gradient(145deg,#14263b,#0e1728);border-radius:20px;padding:24px}.metric{font-size:48px;font-weight:850;letter-spacing:-2px;color:var(--accent)}.metric-label{color:var(--muted);font-size:13px}.statrow{display:flex;gap:28px;margin-top:20px}
+.toolbar{display:grid;grid-template-columns:1fr 220px 160px;gap:10px;margin:22px 0 13px}.field{background:#0e1828;border:1px solid var(--line);color:var(--text);border-radius:11px;padding:13px 14px;outline:none;width:100%}.field:focus{border-color:var(--accent);box-shadow:0 0 0 3px #75e0c122}
+.actionsbar{display:flex;gap:9px;flex-wrap:wrap;margin:10px 0 18px}.btn{border:1px solid var(--line);border-radius:9px;padding:9px 12px;background:#16263b;color:#d9e8fb;font-size:12px;font-weight:750;cursor:pointer}.btn.primary{background:var(--accent);border-color:var(--accent);color:#071a18}.btn:disabled{opacity:.45;cursor:not-allowed}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}.chip{border:1px solid var(--line);background:#0d1726;color:#b8c7dc;border-radius:999px;padding:7px 11px;font-size:11px;cursor:pointer}.chip.active{background:#163b39;color:#a8f4dd;border-color:#347b6c}
+.results{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:13px;margin:12px 0}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.card{background:linear-gradient(160deg,#111e31,#0d1625);border:1px solid var(--line);border-radius:16px;padding:17px;min-width:0}.card:hover{border-color:#52718f}.cardtop{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.card h3{font-size:16px;margin:0 0 4px;overflow-wrap:anywhere}.slug{font-size:11px;color:#8ea3bf;overflow-wrap:anywhere}.desc{color:#b5c3d7;font-size:13px;min-height:42px;margin:12px 0}.tag{font-size:10px;border:1px solid #2c4961;color:#9fc6e6;padding:4px 7px;border-radius:6px;white-space:nowrap}.cardactions{display:flex;gap:7px;flex-wrap:wrap}.small{font-size:11px;color:#8195af;margin-top:10px}.empty{padding:50px 20px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:16px;grid-column:1/-1}
+.notice{background:#111f2e;border:1px solid #29445a;border-radius:12px;padding:14px 16px;color:#b8c8db;font-size:12px;margin:22px 0}.notice strong{color:#d9e9fb}.status{font-size:12px;color:var(--accent);min-height:18px}
+footer{border-top:1px solid var(--line);margin-top:42px;padding:24px 0 34px;color:#8295af;font-size:12px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.modal{position:fixed;inset:0;background:#030711df;display:none;place-items:center;padding:20px;z-index:9}.modal.open{display:grid}.dialog{max-width:680px;width:100%;background:#111e30;border:1px solid #38506b;border-radius:18px;padding:22px;box-shadow:0 25px 100px #0009}.dialog h2{margin:0 0 8px}.dialog p{color:var(--muted);font-size:13px}.code{background:#070d17;border:1px solid var(--line);padding:14px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere;color:#c4f5e5;font:12px/1.6 ui-monospace,monospace}.dialogactions{display:flex;gap:9px;justify-content:flex-end;margin-top:14px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{grid-template-columns:1fr}.hero-card{max-width:440px}}@media(max-width:600px){.shell{padding:16px}.hero{padding-top:24px}.hero h1{letter-spacing:-1.6px}.toolbar{grid-template-columns:1fr 1fr}.toolbar input{grid-column:1/-1}.grid{grid-template-columns:1fr}.card{padding:16px}}
+</style></head>
+<body><div class="shell">
+<header><a class="brand" href="#"><span class="mark">⌘</span><span>OPENSOURCE <span style="color:var(--accent)">ATLAS</span></span></a><nav class="nav"><a href="#catalog">Explore</a><a href="https://github.com/topics/open-source" target="_blank" rel="noreferrer">GitHub Topics ↗</a></nav></header>
+<section class="hero"><div><div class="eyebrow">Open source discovery engine</div><h1>Find your next<br><span style="color:var(--accent)">building block.</span></h1><p>Discover public GitHub projects across 20 technology categories. Search, filter, inspect repository health signals, and prepare safe clone commands for Termux or desktop Linux.</p></div>
+<div class="hero-card"><div class="eyebrow">Live repository explorer</div><div class="metric" id="total">1,000+</div><div class="metric-label">target index capacity · fetched live from GitHub</div><div class="statrow"><div><div style="font-size:22px;font-weight:800" id="loaded">0</div><div class="metric-label">loaded projects</div></div><div><div style="font-size:22px;font-weight:800">20</div><div class="metric-label">technology categories</div></div></div></div></section>
+<section id="catalog"><div class="toolbar"><input id="search" class="field" placeholder="Search loaded repositories…" autocomplete="off"><select id="category" class="field"><option value="">All loaded categories</option></select><select id="sort" class="field"><option value="stars">Most stars</option><option value="az">Name A–Z</option><option value="za">Name Z–A</option><option value="updated">Recently updated</option></select></div>
+<div class="actionsbar"><button class="btn primary" id="loadAll">Load 1,000+ repositories</button><button class="btn" id="loadSelected">Load selected category</button><button class="btn" id="export">Export loaded JSON</button><button class="btn" id="reset">Clear cache</button></div>
+<div class="status" id="status" aria-live="polite">Loading catalogue…</div><div class="chips" id="chips"></div><div class="results"><span id="count">0 projects loaded</span><span>Source: GitHub public repository search API</span></div>
+<div class="grid" id="grid"><div class="empty">Loading initial repository catalogue…</div></div></section>
+<div class="notice"><strong>Installation safety:</strong> Install prepares a Git clone command only. It does not run third-party scripts, install dependencies, bypass access controls, or grant permissions. Review each project's README, license, release history, and security posture before running code. Some projects require substantial RAM, storage, Docker, a GPU, or external services. Repository metadata is fetched from GitHub and may be rate-limited.</div>
+<footer><span>OpenSource Atlas · Independent discovery directory · Not affiliated with GitHub or repository maintainers.</span><span><a href="https://github.com/topics/open-source">GitHub Topics ↗</a> · <a href="https://app.netlify.com/drop">Deploy on Netlify ↗</a></span></footer>
+</div>
+<div class="modal" id="modal"><div class="dialog"><h2 id="modalTitle">Install repository</h2><p id="modalText">Copy this command into Termux or a Linux terminal.</p><div class="code" id="command"></div><div class="dialogactions"><button class="btn" id="close">Close</button><button class="btn primary" id="copy">Copy command</button></div></div></div>
+<script>
+const $=s=>document.querySelector(s),repos=new Map();let categories=[],activeTopic="",busy=false;
+const category=$("#category"),grid=$("#grid"),status=$("#status"),cacheKey="osa-cache-v2";
+const seedFallback=[
+["ollama/ollama","Ollama","Run and manage large language models locally.","AI & Machine Learning"],
+["ggerganov/llama.cpp","llama.cpp","Efficient local inference for LLMs.","AI & Machine Learning"],
+["huggingface/transformers","Transformers","Pretrained models for text, vision, audio and multimodal tasks.","AI & Machine Learning"],
+["openai/whisper","Whisper","Speech recognition and transcription.","AI & Machine Learning"],
+["langchain-ai/langchain","LangChain","Framework for LLM-powered applications.","LLM & AI Agents"],
+["microsoft/vscode","Visual Studio Code","Extensible source-code editor.","JavaScript & Frontend"],
+["neovim/neovim","Neovim","Hyperextensible Vim-based text editor.","Developer Tools"],
+["vercel/next.js","Next.js","React framework for production web apps.","React Ecosystem"],
+["facebook/react","React","Library for building user interfaces.","React Ecosystem"],
+["vuejs/core","Vue","Progressive JavaScript framework.","JavaScript & Frontend"],
+["fastapi/fastapi","FastAPI","Modern Python API framework.","Python Ecosystem"],
+["django/django","Django","High-level Python web framework.","Python Ecosystem"],
+["expressjs/express","Express","Minimal Node.js web framework.","Backend & APIs"],
+["postgres/postgres","PostgreSQL","Advanced open-source relational database.","Databases & Search"],
+["redis/redis","Redis","In-memory data structure store.","Databases & Search"],
+["docker/compose","Docker Compose","Define and run multi-container Docker applications.","DevOps & Containers"],
+["ansible/ansible","Ansible","IT automation and configuration management.","Automation & Workflows"],
+["OWASP/juice-shop","OWASP Juice Shop","Security training application.","Cybersecurity"],
+["termux/termux-app","Termux","Android terminal emulator and Linux environment.","Android & Mobile"],
+["rust-lang/rust","Rust","A language empowering everyone to build reliable software.","Rust & Systems"],
+["golang/go","Go","The Go programming language.","Go Development"],
+["penpot/penpot","Penpot","Open-source design and prototyping platform.","Design & Creative"],
+["pandas-dev/pandas","pandas","Powerful Python data structures for data analysis.","Data Science & Analytics"],
+["freeCodeCamp/freeCodeCamp","freeCodeCamp","Learn to code for free.","Education & Learning"],
+["laravel/laravel","Laravel","PHP web application framework.","PHP & Web Platforms"],
+["spring-projects/spring-boot","Spring Boot","Java application framework.","Java & JVM"],
+["godotengine/godot","Godot","Multi-platform 2D and 3D game engine.","Game Development"],
+["coollabsio/coolify","Coolify","Self-hostable alternative to managed deployment platforms.","Self-hosted & Infrastructure"]
+].map(([slug,name,description,category])=>({slug,name,description,category,url:"https://github.com/"+slug}));
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function add(r){if(!r||!r.slug)return;let old=repos.get(r.slug);if(!old||(r.stars||0)>(old.stars||0))repos.set(r.slug,r)}
+function normalize(r,cat){let slug=r.full_name||"";if(!slug.includes("/"))return null;return{slug,name:r.name||slug.split("/")[1],description:r.description||"No description provided by the repository owner.",url:r.html_url||"https://github.com/"+slug,category:cat,stars:r.stargazers_count||0,forks:r.forks_count||0,language:r.language||"Not specified",license:r.license?.spdx_id||"Not specified",updated:r.updated_at||"",archived:!!r.archived,default_branch:r.default_branch||"main"}}
+function render(){
+ $("#loaded").textContent=repos.size.toLocaleString();let q=$("#search").value.trim().toLowerCase(),cat=category.value;
+ let list=[...repos.values()].filter(r=>(!cat||r.category===categories.find(c=>c.topic===cat)?.name)&&(!q||[r.name,r.slug,r.description,r.category,r.language].join(" ").toLowerCase().includes(q)));
+ let s=$("#sort").value;list.sort((a,b)=>s==="az"?a.name.localeCompare(b.name):s==="za"?b.name.localeCompare(a.name):s==="updated"?(b.updated||"").localeCompare(a.updated||""):(b.stars||0)-(a.stars||0));
+ $("#count").textContent="Showing "+list.length.toLocaleString()+" of "+repos.size.toLocaleString()+" loaded repositories";
+ grid.innerHTML=list.length?list.map(r=>'<article class="card"><div class="cardtop"><div><h3>'+esc(r.name)+'</h3><div class="slug">'+esc(r.slug)+'</div></div><span class="tag">'+esc(r.category||"Open source")+'</span></div><p class="desc">'+esc(r.description)+'</p><div class="cardactions"><a class="btn" href="'+esc(r.url)+'" target="_blank" rel="noopener noreferrer">View source ↗</a><button class="btn primary" data-install="'+esc(r.slug)+'">Install</button><button class="btn" data-copy="'+esc(r.slug)+'">Copy URL</button></div><div class="small">★ '+Number(r.stars||0).toLocaleString()+' · '+esc(r.language||"Not specified")+' · '+esc(r.license||"Not specified")+(r.archived?" · Archived":"")+'</div></article>').join(""):'<div class="empty">No matches. Load another category or change the search.</div>';
+ grid.querySelectorAll("[data-install]").forEach(b=>b.onclick=()=>install(b.dataset.install));
+ grid.querySelectorAll("[data-copy]").forEach(b=>b.onclick=async()=>{let u="https://github.com/"+b.dataset.copy;try{await navigator.clipboard.writeText(u);b.textContent="Copied";setTimeout(()=>b.textContent="Copy URL",1200)}catch(e){prompt("Copy repository URL",u)}});
+}
+async function fetchTopic(c){
+ let cache={};try{cache=JSON.parse(localStorage.getItem(cacheKey)||"{}")}catch(e){}
+ if(cache[c.topic]?.length){cache[c.topic].forEach(add);render();return cache[c.topic].length}
+ let url="https://api.github.com/search/repositories?q="+encodeURIComponent("topic:"+c.topic+" stars:>10")+"&sort=stars&order=desc&per_page=100&page=1";
+ let res=await fetch(url,{headers:{"Accept":"application/vnd.github+json"}});
+ if(res.status===403||res.status===429)throw Error("GitHub API rate limit reached. Wait and retry later.");
+ if(!res.ok)throw Error("GitHub returned HTTP "+res.status);
+ let data=await res.json(),items=(data.items||[]).map(r=>normalize(r,c.name)).filter(Boolean);cache[c.topic]=items;
+ try{localStorage.setItem(cacheKey,JSON.stringify(cache))}catch(e){}items.forEach(add);render();return items.length;
+}
+async function loadTopic(topic){if(busy)return;let c=categories.find(x=>x.topic===topic);if(!c){render();return}busy=true;status.textContent="Fetching "+c.name+" from GitHub…";try{let n=await fetchTopic(c);status.textContent="Loaded "+n+" repositories for "+c.name+"."}catch(e){status.textContent=e.message}finally{busy=false;render()}}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function loadAll(){if(busy)return;busy=true;let btn=$("#loadAll");btn.disabled=true;let done=0,errors=0;for(let i=0;i<categories.length;i++){let c=categories[i];status.textContent="Loading category "+(i+1)+"/"+categories.length+": "+c.name+" · "+repos.size+" unique repositories";try{await fetchTopic(c);done++}catch(e){errors++;status.textContent=e.message;if(/rate limit/i.test(e.message))break}render();if(i<categories.length-1)await wait(6500)}busy=false;btn.disabled=false;status.textContent="Finished "+done+"/"+categories.length+" categories · "+repos.size+" unique repositories"+(errors?" · "+errors+" errors or rate limits":"") ;render()}
+function install(slug){let name=slug.split("/").pop(),cmd='pkg update -y && pkg install -y git && mkdir -p "$HOME/OpenSourceHub" && cd "$HOME/OpenSourceHub" && git clone https://github.com/'+slug+'.git && cd "'+name+'" && printf "\\nCloned. Review the official README before installing dependencies.\\n"';$("#modalTitle").textContent="Install "+name;$("#modalText").textContent="This only clones the repository. It does not run install scripts. Review the upstream documentation first." ;$("#command").textContent=cmd;$("#copy").textContent="Copy command";$("#modal").classList.add("open")}
+async function init(){
+ try{let [cats,seed]=await Promise.all([fetch("assets/categories.json").then(r=>{if(!r.ok)throw Error("categories");return r.json()}),fetch("assets/catalog.json").then(r=>{if(!r.ok)throw Error("catalog");return r.json()})]);categories=cats;seed.forEach(add)}
+ catch(e){categories=[{"name":"AI & Machine Learning","topic":"machine-learning"},{"name":"LLM & AI Agents","topic":"llm"},{"name":"JavaScript & Frontend","topic":"javascript"},{"name":"React Ecosystem","topic":"react"},{"name":"Python Ecosystem","topic":"python"},{"name":"Backend & APIs","topic":"backend"},{"name":"Databases & Search","topic":"database"},{"name":"DevOps & Containers","topic":"devops"},{"name":"Automation & Workflows","topic":"automation"},{"name":"Cybersecurity","topic":"cybersecurity"},{"name":"Android & Mobile","topic":"android"},{"name":"Rust & Systems","topic":"rust"},{"name":"Go Development","topic":"golang"},{"name":"Design & Creative","topic":"design-tools"},{"name":"Data Science & Analytics","topic":"data-science"},{"name":"Education & Learning","topic":"education"},{"name":"PHP & Web Platforms","topic":"php"},{"name":"Java & JVM","topic":"java"},{"name":"Game Development","topic":"game-development"},{"name":"Self-hosted & Infrastructure","topic":"self-hosted"}];seedFallback.forEach(add)}
+ categories.forEach(c=>{let o=document.createElement("option");o.value=c.topic;o.textContent=c.name;category.append(o)});
+ $("#chips").innerHTML='<button class="chip active" data-topic="">All</button>'+categories.map(c=>'<button class="chip" data-topic="'+esc(c.topic)+'">'+esc(c.name)+'</button>').join("");
+ $("#chips").addEventListener("click",e=>{let b=e.target.closest("button[data-topic]");if(!b)return;activeTopic=b.dataset.topic;category.value=activeTopic;document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("active",x===b));loadTopic(activeTopic)});
+ category.onchange=()=>{activeTopic=category.value;document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("active",x.dataset.topic===activeTopic));if(activeTopic)loadTopic(activeTopic);else render()};
+ $("#loadSelected").onclick=()=>loadTopic(activeTopic||category.value);$("#loadAll").onclick=loadAll;$("#search").oninput=render;$("#sort").onchange=render;
+ $("#reset").onclick=()=>{repos.clear();seedFallback.forEach(add);try{localStorage.removeItem(cacheKey)}catch(e){}status.textContent="Local cache cleared.";render()};
+ $("#export").onclick=()=>{let blob=new Blob([JSON.stringify([...repos.values()],null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="opensource-atlas-repositories.json";a.click();URL.revokeObjectURL(a.href)};
+ $("#close").onclick=()=>$("#modal").classList.remove("open");$("#modal").onclick=e=>{if(e.target.id==="modal")$("#modal").classList.remove("open")};
+ $("#copy").onclick=async()=>{try{await navigator.clipboard.writeText($("#command").textContent);$("#copy").textContent="Copied"}catch(e){prompt("Copy command",$("#command").textContent)}};
+ try{let cache=JSON.parse(localStorage.getItem(cacheKey)||"{}");Object.values(cache).flat().forEach(add)}catch(e){}render();status.textContent="Ready. Select a category or load the full directory. Anonymous GitHub API limits apply.";
+}
+init();
+</script></body></html>
